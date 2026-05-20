@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eh! Chocolate - Analisador de Públicos & Simulador de Tráfego</title>
+    <!-- Tailwind CSS para design responsivo e moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .chocolate-bg { background-color: #fdfaf7; }
+        .chocolate-primary { color: #3e2723; }
+        .chocolate-dark { background-color: #3e2723; }
+        .chocolate-medium { background-color: #5d4037; }
+        .chocolate-light { background-color: #8d6e63; }
+        .accent-gold { color: #d4af37; border-color: #d4af37; }
+        .bg-gold { background-color: #d4af37; }
+    </style>
+</head>
+<body class="chocolate-bg min-h-screen text-gray-800 font-sans">
+
+    <!-- Cabeçalho -->
+    <header class="chocolate-dark text-white p-6 shadow-md border-b-4 border-amber-600">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <h1 class="text-2xl font-bold tracking-wide flex items-center gap-2">
+                    <span>💎</span> PAINEL DIAMOND: INTELIGÊNCIA DE AUDIÊNCIA
+                </h1>
+                <p class="text-sm opacity-80 mt-1">Eh! Chocolate Café | Consultoria Percy Jairo Gandra</p>
+            </div>
+            <div class="flex gap-2">
+                <span class="bg-amber-600 text-white text-xs px-3 py-1.5 rounded-full font-semibold">Campanha: Mães para Namorados</span>
+                <span class="bg-green-700 text-white text-xs px-3 py-1.5 rounded-full font-semibold">Ativo em Belém</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contentor Principal -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Separadores de Navegação -->
+        <div class="flex flex-wrap border-b border-gray-300 mb-8 gap-2">
+            <button onclick="switchTab('detalhar')" id="tab-detalhar" class="px-6 py-3 font-semibold text-sm border-b-2 border-amber-600 text-amber-900 focus:outline-none transition-all">
+                🔎 Como Ver a Qualificação (Meta)
+            </button>
+            <button onclick="switchTab('segmentos')" id="tab-segmentos" class="px-6 py-3 font-semibold text-sm text-gray-600 border-b-2 border-transparent hover:text-amber-800 focus:outline-none transition-all">
+                🎯 Segmentação para Vídeo de Festa (Amanda)
+            </button>
+            <button onclick="switchTab('simulador')" id="tab-simulador" class="px-6 py-3 font-semibold text-sm text-gray-600 border-b-2 border-transparent hover:text-amber-800 focus:outline-none transition-all">
+                📊 Simulador de Projeção (Junho)
+            </button>
+            <button onclick="switchTab('qrcode')" id="tab-qrcode" class="px-6 py-3 font-semibold text-sm text-gray-600 border-b-2 border-transparent hover:text-amber-800 focus:outline-none transition-all">
+                📋 Rotina do QR Code & Feedback
+            </button>
+        </div>
+
+        <!-- SEPARADOR 1: COMO DETALHAR NO GESTOR DE ANÚNCIOS -->
+        <section id="content-detalhar" class="tab-content block">
+            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <h2 class="text-xl font-bold chocolate-primary mb-4 flex items-center gap-2">
+                    <span>⚙️</span> Passo-a-Passo Técnico: Onde Encontrar a Qualificação dos Cliques
+                </h2>
+                <p class="text-gray-600 mb-6">
+                    Sim, é perfeitamente possível ver quem clicou em cada vídeo específico. O Gestor de Anúncios da Meta rastreia o perfil sociodemográfico de cada ação. Siga estes passos simples no seu ecrã para extrair esse dado de inteligência:
+                </p>
+
+                <!-- Grelha de Passos -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border border-gray-200 rounded-lg p-5 bg-gray-50 hover:shadow-md transition">
+                        <div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold mb-3">1</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Aba de Anúncios</h3>
+                        <p class="text-sm text-gray-600">No seu Gestor de Anúncios, certifique-se de clicar na terceira aba: <strong>Anúncios</strong>. É aqui que estão os ficheiros de vídeo individuais.</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-5 bg-gray-50 hover:shadow-md transition">
+                        <div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold mb-3">2</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Botão Detalhamento</h3>
+                        <p class="text-sm text-gray-600">No canto superior direito da tabela de dados, localize e clique no botão chamado <strong>Detalhamento</strong> (ao lado dos Filtros).</p>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-5 bg-gray-50 hover:shadow-md transition">
+                        <div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold mb-3">3</div>
+                        <h3 class="font-bold text-gray-800 mb-2">Por Veiculação</h3>
+                        <p class="text-sm text-gray-600">Clique em <strong>Por veiculação</strong> e selecione: <em>Idade</em>, <em>Género</em> ou <em>Idade e Género</em>.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg">
+                    <h4 class="font-bold text-amber-900 mb-1">💡 O que vai descobrir com isto:</h4>
+                    <p class="text-sm text-amber-800">
+                        Poderá comprovar, por exemplo, se o <strong>Vídeo Jovem</strong> teve a maioria dos cliques vindos de mulheres entre os 25 e 34 anos (público ideal para compras rápidas e presentes), enquanto o <strong>Vídeo Institucional</strong> atraiu um público ligeiramente mais maduro (45-54 anos). Esta informação guiará a nossa próxima segmentação.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEPARADOR 2: SEGMENTAÇÃO PARA O VÍDEO DE FESTA DA AMANDA -->
+        <section id="content-segmentos" class="tab-content hidden">
+            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <div class="flex flex-col lg:flex-row justify-between items-start gap-6">
+                    <div class="lg:w-2/3">
+                        <h2 class="text-xl font-bold chocolate-primary mb-2 flex items-center gap-2">
+                            <span>🎯</span> Estratégia de Cerco: Como Salvar o Vídeo de Aniversário Infantil
+                        </h2>
+                        <p class="text-gray-600 mb-6">
+                            Se a Amanda insistir em usar o vídeo familiar de aniversário de bebé (que tem forte caráter pessoal e de arquivo de família), o nosso dever como consultoria Diamond é <strong>isolar o público exato</strong> para que o anúncio não queime orçamento com o público geral. Vamos focar exclusivamente em quem <strong>planeia festas e possui alto poder de compra</strong> em Belém.
+                        </p>
+                    </div>
+                    <div class="bg-amber-100 text-amber-900 p-3 rounded-lg text-xs font-bold self-start">
+                        📍 Segmentação Geográfica: Belém (São Brás + 4km)
+                    </div>
+                </div>
+
+                <!-- Cartões de Públicos-Alvo -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                    
+                    <!-- Público A: Pais de Crianças Pequenas -->
+                    <div class="border border-purple-100 rounded-xl p-5 bg-purple-50">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold uppercase bg-purple-200 text-purple-800 px-2.5 py-1 rounded">Público de Elite A</span>
+                            <span class="text-lg">👩‍👦</span>
+                        </div>
+                        <h3 class="font-bold text-purple-900 text-lg mb-2">Pais de Crianças Pequenas</h3>
+                        <p class="text-sm text-purple-800 mb-4">Pessoas com forte interesse em comemorações e que têm filhos na idade escolar ou pré-escolar ativa.</p>
+                        
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-white p-2 rounded border border-purple-200">
+                                <strong>Idade/Género:</strong> Mulheres e Homens, 25 a 45 anos.
+                            </div>
+                            <div class="bg-white p-2 rounded border border-purple-200">
+                                <strong>Dados Demográficos (Meta):</strong> Pais de crianças pequenas (01-02 anos) e Pais de crianças na pré-escola (03-05 anos).
+                            </div>
+                            <div class="bg-white p-2 rounded border border-purple-200">
+                                <strong>Interesses Selecionados:</strong> Aniversário, Festa infantil, Buffet infantil, Decoração de festas e balões.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Público B: Alto Padrão / Casamentos e Festas Premium -->
+                    <div class="border border-amber-100 rounded-xl p-5 bg-amber-50">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold uppercase bg-amber-200 text-amber-800 px-2.5 py-1 rounded">Público de Elite B</span>
+                            <span class="text-lg">💼</span>
+                        </div>
+                        <h3 class="font-bold text-amber-900 text-lg mb-2">Comemorações e Eventos Refinados</h3>
+                        <p class="text-sm text-amber-800 mb-4">Pessoas de classe média-alta/alta que procuram o espaço físico do café para mini-weddings, reuniões e eventos corporativos de luxo.</p>
+                        
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-white p-2 rounded border border-amber-200">
+                                <strong>Idade/Género:</strong> Mulheres e Homens, 28 a 55 anos.
+                            </div>
+                            <div class="bg-white p-2 rounded border border-amber-200">
+                                <strong>Comportamentos de Compra:</strong> Compradores envolvidos (Engaged Shoppers), Viajantes internacionais frequentes.
+                            </div>
+                            <div class="bg-white p-2 rounded border border-amber-200">
+                                <strong>Interesses Cruzados:</strong> Cafés especiais, Doceria Gourmet, Planeamento de eventos, Aluguer de salas e catering.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-6 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <h4 class="font-bold text-gray-800 mb-2">🧠 Argumentação Diamond para a Reunião:</h4>
+                    <p class="text-sm text-gray-600 italic">
+                        "Amanda, já que o teu vídeo tem essa estética tão familiar e de comemoração de aniversário, não vamos gastá-lo no público que só quer um café rápido de balcão. Vamos direcioná-lo de forma cirúrgica para **mães de crianças pequenas com alto poder de compra** em Belém, focando na venda casada do aluguer do espaço + buffet do Kit Festa. É aqui que está o lucro."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEPARADOR 3: SIMULADOR DE PROJEÇÃO DE ORÇAMENTO -->
+        <section id="content-simulador" class="tab-content hidden">
+            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <h2 class="text-xl font-bold chocolate-primary mb-2 flex items-center gap-2">
+                    <span>📊</span> Simulador de Escala de Resultados: Namorados & Copa (Junho)
+                </h2>
+                <p class="text-gray-600 mb-6">
+                    Ajuste os controlos abaixo para simular os resultados potenciais da nossa campanha de Junho, usando como base os custos reais que validamos na semana das Mães (Investimento: R$ 85,58, Leads: 33, Custo por Lead: R$ 2,59).
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Form de Inputs (Sliders) -->
+                    <div class="lg:col-span-1 space-y-6 bg-gray-50 p-5 rounded-lg border border-gray-200">
+                        <h3 class="font-bold text-gray-800 border-b border-gray-200 pb-2">Configuração da Campanha</h3>
+                        
+                        <!-- Orçamento -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Orçamento Total (R$)</label>
+                            <input type="range" id="input-verba" min="100" max="1500" step="50" value="600" class="w-full accent-amber-800" oninput="calculateProjections()">
+                            <div class="flex justify-between text-sm font-bold mt-1 text-amber-900">
+                                <span>R$ 100</span>
+                                <span id="val-verba">R$ 600</span>
+                                <span>R$ 1.500</span>
+                            </div>
+                        </div>
+
+                        <!-- CTR Estimado -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">CTR Estimado (Taxa de Cliques)</label>
+                            <input type="range" id="input-ctr" min="0.5" max="2.0" step="0.1" value="0.98" class="w-full accent-amber-800" oninput="calculateProjections()">
+                            <div class="flex justify-between text-sm font-bold mt-1 text-amber-900">
+                                <span>0.5% (Baixo)</span>
+                                <span id="val-ctr">0.98% (Real Mães)</span>
+                                <span>2.0% (Excelente)</span>
+                            </div>
+                        </div>
+
+                        <!-- Custo por Lead Estimado -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Custo por Lead no WhatsApp (R$)</label>
+                            <input type="range" id="input-cpc" min="1.50" max="4.50" step="0.10" value="2.59" class="w-full accent-amber-800" oninput="calculateProjections()">
+                            <div class="flex justify-between text-sm font-bold mt-1 text-amber-900">
+                                <span>R$ 1.50 (Ouro)</span>
+                                <span id="val-cpc">R$ 2.59 (Real Mães)</span>
+                                <span>R$ 4.50 (Caro)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Display de Outputs -->
+                    <div class="lg:col-span-2 flex flex-col justify-between bg-amber-50 rounded-lg p-6 border border-amber-200">
+                        <div>
+                            <h3 class="font-bold text-amber-950 border-b border-amber-200 pb-2 mb-4">Estimativa de Retorno Diamond (Junho)</h3>
+                            <p class="text-sm text-amber-900 mb-6">
+                                Com base nos parâmetros selecionados, veja o potencial de tração da campanha unificada <strong>"Amor & Goleada"</strong>:
+                            </p>
+
+                            <!-- Painel de Resultados -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                <div class="bg-white p-4 rounded-lg shadow-sm text-center border border-amber-200">
+                                    <span class="block text-xs text-gray-500 font-semibold uppercase">Potenciais Clientes</span>
+                                    <span id="res-leads" class="text-3xl font-bold text-amber-900">231</span>
+                                    <span class="block text-xs text-green-700 font-semibold mt-1">Cliques para WhatsApp</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-sm text-center border border-amber-200">
+                                    <span class="block text-xs text-gray-500 font-semibold uppercase">Alcance Estimado</span>
+                                    <span id="res-alcance" class="text-3xl font-bold text-amber-900">14.285</span>
+                                    <span class="block text-xs text-gray-600 font-semibold mt-1">Pessoas em Belém</span>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg shadow-sm text-center border border-amber-200">
+                                    <span class="block text-xs text-gray-500 font-semibold uppercase font-bold text-amber-800">Custo Unitário</span>
+                                    <span id="res-custoled" class="text-2xl font-bold text-amber-900">R$ 2.59</span>
+                                    <span class="block text-xs text-gray-600 font-semibold mt-1">Por Lead Gerado</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded border border-amber-200 text-xs text-amber-950">
+                            <strong>📊 Nota de Consultoria:</strong> Investindo o orçamento proposto de <strong>R$ 600,00</strong> para Junho com o custo por lead validado no Dia das Mães, temos o potencial de gerar <strong>mais de 200 contactos de conversão direta</strong>. Isto garante fluxo de caixa e ocupação garantida das mesas nos dias de jogos e véspera dos Namorados.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEPARADOR 4: OPERAÇÃO QR CODE & FEEDBACK -->
+        <section id="content-qrcode" class="tab-content hidden">
+            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <h2 class="text-xl font-bold chocolate-primary mb-2 flex items-center gap-2">
+                    <span>📋</span> Auditoria e Operação do QR Code de Avaliação
+                </h2>
+                <p class="text-gray-600 mb-6">
+                    O formulário oficial do Google Forms atualmente encontra-se com <strong>zero respostas registadas</strong>. Isto significa que estamos a perder valiosos dados de feedback que orientariam a melhoria de produtos e processos na Eh! Chocolate.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                    
+                    <!-- Link do Form e QR Code Status -->
+                    <div class="border border-amber-100 rounded-lg p-5 bg-amber-50 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-amber-950 mb-2">Formulário de Satisfação Oficial</h3>
+                            <p class="text-xs text-amber-900 mb-4">
+                                Use este link nas placas acrílicas de QR Code no balcão de atendimento e em todas as mesas.
+                            </p>
+                            <div class="bg-white p-3 rounded border border-amber-200 text-sm font-mono break-all text-amber-900">
+                                https://docs.google.com/forms/d/14bZgjw92Z06ehPZlec-RWcbQkE4WeGVo1KlxgqinhRc/edit
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 flex gap-2">
+                            <a href="https://docs.google.com/forms/d/14bZgjw92Z06ehPZlec-RWcbQkE4WeGVo1KlxgqinhRc/viewform" target="_blank" class="bg-amber-800 text-white text-xs px-4 py-2 rounded font-bold hover:bg-amber-900 transition text-center flex-1">
+                                Aceder ao Formulário Vivo 🔗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Protocolo de Atendimento -->
+                    <div class="border border-gray-200 rounded-lg p-5 bg-gray-50 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-2">Protocolo de Balcão e Mesa (Amanda/Equipa)</h3>
+                            <ul class="text-xs text-gray-700 space-y-2 list-disc list-inside">
+                                <li><strong>Preenchimento Obrigatório de Teste:</strong> A Amanda e o Leandro devem submeter as primeiras avaliações de teste para validar o fluxo do Google Forms.</li>
+                                <li><strong>Display de QR Code:</strong> Manter placas visíveis e limpas em locais de alta permanência de clientes.</li>
+                                <li><strong>Gatilho de Incentivo (Mimo):</strong> Oferecer um benefício na hora para incentivar o preenchimento (ex: um mini-cookie ou 10% na próxima bebida).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-2.5 rounded text-xs text-red-900 mt-4">
+                            <strong>⚠️ Atenção:</strong> Sem a validação do QR Code, não conseguimos ajustar cientificamente o paladar dos produtos em relação aos novos cafés do barista em São Brás!
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="text-center py-8 text-xs text-gray-500 mt-12 border-t border-gray-200">
+        <p>Painel de Gestão Estratégica & Inteligência Meta Pages | jpercygandra GitHub</p>
+        <p class="mt-1">Todos os direitos reservados © 2026</p>
+    </footer>
+
+    <!-- Lógica Interativa JavaScript -->
+    <script>
+        function switchTab(tabId) {
+            // Ocultar todos os conteúdos
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Mostrar o conteúdo do separador selecionado
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('content-' + tabId).classList.add('block');
+
+            // Resetar estados dos botões dos separadores
+            document.querySelectorAll('button[id^="tab-"]').forEach(button => {
+                button.classList.remove('border-amber-600', 'text-amber-900');
+                button.classList.add('text-gray-600', 'border-transparent');
+            });
+
+            // Destacar o botão do separador selecionado
+            const selectedTab = document.getElementById('tab-' + tabId);
+            selectedTab.classList.add('border-amber-600', 'text-amber-900');
+            selectedTab.classList.remove('text-gray-600', 'border-transparent');
+        }
+
+        function calculateProjections() {
+            const verba = parseFloat(document.getElementById('input-verba').value);
+            const ctr = parseFloat(document.getElementById('input-ctr').value);
+            const cpc = parseFloat(document.getElementById('input-cpc').value);
+
+            // Atualizar os rótulos dinamicamente
+            document.getElementById('val-verba').innerText = 'R$ ' + verba;
+            document.getElementById('val-ctr').innerText = ctr + '%';
+            document.getElementById('val-cpc').innerText = 'R$ ' + cpc.toFixed(2);
+
+            // Cálculos
+            const leads = Math.floor(verba / cpc);
+            
+            // Estimativa de impressões baseada num CPM de mercado padrão em Belém (R$ 15,00)
+            const cpm = 15.00; 
+            const impressoes = Math.floor((verba / cpm) * 1000);
+            
+            // Alcance líquido (pessoas únicas atingidas) - estimado em 75% das impressões
+            const alcance = Math.floor(impressoes * 0.75);
+
+            // Atualizar os resultados no painel
+            document.getElementById('res-leads').innerText = leads;
+            document.getElementById('res-alcance').innerText = alcance.toLocaleString('pt-PT');
+            document.getElementById('res-custoled').innerText = 'R$ ' + cpc.toFixed(2);
+        }
+
+        // Iniciar os cálculos automaticamente ao carregar
+        window.onload = function() {
+            calculateProjections();
+        }
+    </script>
+</body>
+</html>
